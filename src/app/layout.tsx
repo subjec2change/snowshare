@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "SnowShare",
-  description: "Partagez vos fichiers, pastes et URLs en toute sécurité",
+  description: "Share your files, pastes and URLs securely",
 };
 
 export default function RootLayout({
@@ -30,7 +30,7 @@ export default function RootLayout({
   const plausibleHost = process.env.PLAUSIBLE_HOST || 'https://stats.sheephost.fr';
   
   return (
-    <html lang="fr" className="dark">
+    <html lang="en" className="dark">
       <head>
         {/* Privacy-friendly analytics by Plausible - no cookies, GDPR compliant */}
         {/* Disable with TELEMETRY=false in .env */}

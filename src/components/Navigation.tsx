@@ -10,7 +10,7 @@ import { useState, useEffect, useRef } from "react"
 export default function Navigation() {
   const { data: session, status } = useSession()
   const router = useRouter()
-  const { t, i18n } = useTranslation()
+  const { t } = useTranslation()
   const [mobileOpen, setMobileOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const [isAdmin, setIsAdmin] = useState<boolean>(false)
@@ -69,27 +69,6 @@ export default function Navigation() {
       })
   }, [status])
 
-  // Supported languages. Add more entries here if needed.
-  const languages = [
-    { code: 'fr', label: 'FR' },
-    { code: 'en', label: 'EN' },
-    { code: 'es', label: 'ES' },
-    { code: 'de', label: 'DE' },
-  ]
-
-  // changeLang optionally closes the mobile menu and persists choice to localStorage.
-  const changeLang = (lng: string, closeMenu = false) => {
-    i18n.changeLanguage(lng)
-    try {
-      localStorage.setItem('i18nextLng', lng)
-    } catch {
-      // ignore if not available
-    }
-    if (closeMenu) setMobileOpen(false)
-  }
-
-  const currentLang = (i18n.language || 'en').split('-')[0]
-
   if (status === "loading") {
     return <div className="bg-gray-800 text-gray-300 p-4">{t('loading')}</div>
   }
@@ -129,20 +108,6 @@ export default function Navigation() {
 
             {/* Desktop links */}
             <div className="hidden sm:flex items-center space-x-4 ml-6">
-              <div className="flex items-center gap-2">
-                <label htmlFor="lang-select" className="sr-only">{t('nav.language') || 'Language'}</label>
-                <select
-                  id="lang-select"
-                  value={currentLang}
-                  onChange={(e) => changeLang(e.target.value)}
-                  className="bg-gray-800/50 border border-gray-600/50 text-gray-300 text-sm px-3 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all hover:bg-gray-700/50"
-                >
-                  {languages.map((lng) => (
-                    <option key={lng.code} value={lng.code} className="bg-gray-800 text-gray-300">{lng.label}</option>
-                  ))}
-                </select>
-              </div>
-
               {session ? (
                 <div className="flex items-center space-x-4">
                   <div className="relative" ref={profileMenuRef}>
@@ -265,20 +230,6 @@ export default function Navigation() {
       {mobileOpen && (
         <div className="sm:hidden border-t border-gray-700/50 bg-gray-800/95 backdrop-blur-md px-4 py-4">
           <div className="flex flex-col space-y-4">
-            <div className="flex items-center gap-2">
-              <label htmlFor="lang-select-mobile" className="sr-only">{t('nav.language') || 'Language'}</label>
-              <select
-                id="lang-select-mobile"
-                value={currentLang}
-                onChange={(e) => changeLang(e.target.value, true)}
-                className="bg-gray-800/50 border border-gray-600/50 text-gray-300 text-sm px-3 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 w-full"
-              >
-                {languages.map((lng) => (
-                  <option key={lng.code} value={lng.code} className="bg-gray-800">{lng.label}</option>
-                ))}
-              </select>
-            </div>
-
             {session ? (
               <>
                 <div className="flex items-center space-x-3 py-2">
